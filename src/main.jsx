@@ -6,7 +6,7 @@ import App from './App.jsx';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <BrowserRouter basename="/shop-diplomka">
+    <BrowserRouter>
       <App />
     </BrowserRouter>
   </StrictMode>,
