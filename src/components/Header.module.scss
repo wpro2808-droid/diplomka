@@ -1,0 +1,68 @@
+@use '../styles/variables' as v;
+@use '../styles/mixins' as m;
+
+.header {
+  border-bottom: 1px solid v.$color-border;
+  background-color: v.$color-white;
+
+  &__inner {
+    @include m.container;
+    @include m.flex-between;
+    height: 64px;
+  }
+
+  &__logo {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: v.$color-text;
+  }
+
+  &__cart {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: v.$space-xs;
+    padding: v.$space-xs v.$space-md;
+    border-radius: v.$radius-md;
+    color: v.$color-text;
+    font-weight: 500;
+    transition: background-color v.$transition-base, color v.$transition-base;
+
+    &:hover {
+      background-color: v.$color-primary-light;
+      color: v.$color-primary;
+    }
+  }
+
+  &__cartIconWrapper {
+    position: relative;
+    display: inline-flex;
+  }
+
+  &__cartIcon {
+    width: 20px;
+    height: 20px;
+  }
+
+  &__cartLabel {
+    @include m.mobile {
+      display: none;
+    }
+  }
+
+  &__badge {
+    @include m.flex-center;
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    border-radius: v.$radius-full;
+    background-color: v.$color-danger;
+    color: v.$color-white;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+}
