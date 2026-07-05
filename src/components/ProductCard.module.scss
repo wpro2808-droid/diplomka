@@ -100,9 +100,4 @@
     flex: 1;
     text-align: center;
   }
-
-  &__cartButton {
-    @include m.button-primary;
-    flex: 1;
-  }
 }

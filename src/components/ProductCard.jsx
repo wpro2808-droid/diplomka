@@ -1,14 +1,8 @@
 import { Link } from 'react-router-dom';
-import { useCartStore } from '../store/cartStore';
 import styles from './ProductCard.module.scss';
 
 const ProductCard = ({ id, thumbnail, title, description, price, stock, discountPercentage }) => {
-  const addToCart = useCartStore((state) => state.addToCart);
   const discountedPrice = price - (price * discountPercentage / 100);
-
-  const handleAddToCart = () => {
-    addToCart({ id, title, thumbnail, price: discountedPrice });
-  };
 
   return (
     <div className={styles.card}>
@@ -32,9 +26,6 @@ const ProductCard = ({ id, thumbnail, title, description, price, stock, discount
           <Link to={`/products/${id}`} className={styles.card__button}>
             Подробнее
           </Link>
-          <button type="button" className={styles.card__cartButton} onClick={handleAddToCart}>
-            В корзину
-          </button>
         </div>
       </div>
     </div>

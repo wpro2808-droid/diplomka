@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
-import { useProductsStore, LIMIT } from '../store/productsStore';
+import { useProductsStore } from '../store/productsStore';
+import { LIMIT } from '../api';
 import ProductCard from '../components/ProductCard.jsx';
 import styles from './Home.module.scss';
 

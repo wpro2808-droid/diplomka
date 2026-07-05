@@ -1,6 +1,6 @@
 import api from './common';
 
-const LIMIT = 12;
+export const LIMIT = 12;
 
 export const getProducts = async (skip, sortBy, order) => {
   const { data } = await api.get('/products', {

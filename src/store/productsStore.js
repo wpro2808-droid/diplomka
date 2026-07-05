@@ -1,7 +1,5 @@
 import { create } from 'zustand';
-import { getProducts } from '../api';
-
-const LIMIT = 12;
+import { getProducts, LIMIT } from '../api';
 
 export const useProductsStore = create((set, get) => ({
   products: [],
@@ -27,5 +25,3 @@ export const useProductsStore = create((set, get) => ({
     }
   },
 }));
-
-export { LIMIT };
