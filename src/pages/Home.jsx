@@ -1,81 +1,11 @@
 import { useEffect } from 'react';
+import ReactPaginateImport from 'react-paginate';
 import { useProductsStore } from '../store/productsStore';
 import { LIMIT } from '../api';
 import ProductCard from '../components/ProductCard.jsx';
 import styles from './Home.module.scss';
 
-// Строит список страниц для отображения: [0, 1, 2, 3, '...', 14, 15, 16]
-// Всегда показывает первые/последние страницы + пару соседних с текущей.
-const buildPageList = (current, total, siblingCount = 1, boundaryCount = 2) => {
-  if (total <= 0) return [];
-
-  const pages = new Set();
-
-  for (let i = 0; i < Math.min(boundaryCount, total); i++) pages.add(i);
-  for (let i = Math.max(0, total - boundaryCount); i < total; i++) pages.add(i);
-  for (let i = Math.max(0, current - siblingCount); i <= Math.min(total - 1, current + siblingCount); i++) {
-    pages.add(i);
-  }
-
-  const sorted = [...pages].sort((a, b) => a - b);
-  const result = [];
-  let prev = null;
-
-  for (const p of sorted) {
-    if (prev !== null && p - prev > 1) {
-      result.push('...');
-    }
-    result.push(p);
-    prev = p;
-  }
-
-  return result;
-};
-
-const Pagination = ({ page, pageCount, onPageChange }) => {
-  if (pageCount <= 1) return null;
-
-  const pages = buildPageList(page, pageCount);
-
-  return (
-    <div className={styles.home__pagination}>
-      <button
-        type="button"
-        className={`${styles.home__pageItem} ${page === 0 ? styles['home__pageItem--disabled'] : ''}`}
-        onClick={() => page > 0 && onPageChange(page - 1)}
-        disabled={page === 0}
-      >
-        ← Назад
-      </button>
-
-      {pages.map((item, index) =>
-        item === '...' ? (
-          <span key={`dots-${index}`} className={styles.home__pageItem}>
-            ...
-          </span>
-        ) : (
-          <button
-            type="button"
-            key={item}
-            className={`${styles.home__pageItem} ${item === page ? styles['home__pageItem--active'] : ''}`}
-            onClick={() => onPageChange(item)}
-          >
-            {item + 1}
-          </button>
-        )
-      )}
-
-      <button
-        type="button"
-        className={`${styles.home__pageItem} ${page === pageCount - 1 ? styles['home__pageItem--disabled'] : ''}`}
-        onClick={() => page < pageCount - 1 && onPageChange(page + 1)}
-        disabled={page === pageCount - 1}
-      >
-        Вперёд →
-      </button>
-    </div>
-  );
-};
+const ReactPaginate = ReactPaginateImport.default || ReactPaginateImport;
 
 const Home = () => {
   const products = useProductsStore((state) => state.products);
@@ -126,7 +56,29 @@ const Home = () => {
             ))}
           </div>
 
-          <Pagination page={page} pageCount={pageCount} onPageChange={setPage} />
+          {pageCount > 1 && (
+            <ReactPaginate
+              forcePage={page}
+              pageCount={pageCount}
+              onPageChange={({ selected }) => setPage(selected)}
+              previousLabel="← Назад"
+              nextLabel="Вперёд →"
+              breakLabel="..."
+              pageRangeDisplayed={2}
+              marginPagesDisplayed={1}
+              containerClassName={styles.home__pagination}
+              pageClassName={styles.home__pageItemWrap}
+              pageLinkClassName={styles.home__pageItem}
+              previousClassName={styles.home__pageItemWrap}
+              nextClassName={styles.home__pageItemWrap}
+              previousLinkClassName={styles.home__pageItem}
+              nextLinkClassName={styles.home__pageItem}
+              breakClassName={styles.home__pageItemWrap}
+              breakLinkClassName={styles.home__pageItem}
+              activeLinkClassName={styles['home__pageItem--active']}
+              disabledLinkClassName={styles['home__pageItem--disabled']}
+            />
+          )}
         </>
       )}
     </div>

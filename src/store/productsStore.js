@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { getProducts, LIMIT } from '../api';
 
-export const useProductsStore = create((set, get) => ({
+export const useProductsStore = create  ((set, get) => ({
   products: [],
   total: 0,
   loading: false,

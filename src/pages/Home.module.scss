@@ -88,13 +88,15 @@
     padding: 0;
   }
 
+  &__pageItemWrap {
+    list-style: none;
+  }
+
   &__pageItem {
     @include m.flex-center;
     min-width: 36px;
     height: 36px;
     padding: 0 v.$space-xs;
-    border: none;
-    background-color: transparent;
     border-radius: v.$radius-sm;
     color: v.$color-text-secondary;
     font-weight: 500;
